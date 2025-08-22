@@ -1,0 +1,2037 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed ur Rehman — Tech Enthusiast | Full-Stack & AI</title>
+    <meta name="description" content="Full-stack web & AI engineer building fast, modern, and scalable products. React, Python, Node, AI agents, no-code workflows.">
+    
+    <!-- OpenGraph Meta -->
+    <meta property="og:title" content="Ahmed ur Rehman — Tech Enthusiast | Full-Stack & AI">
+    <meta property="og:description" content="Full-stack web & AI engineer building fast, modern, and scalable products. React, Python, Node, AI agents, no-code workflows.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ahmed-portfolio.vercel.app">
+    
+    <!-- PWA Meta -->
+    <meta name="theme-color" content="#0A66C2">
+    <link rel="manifest" href="/manifest.webmanifest">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://unpkg.com/heroicons@2.0.18/24/outline/style.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#0A66C2',
+                        'royal-blue': '#1F6FEB',
+                        'accent-cyan': '#06B6D4',
+                        'accent-purple': '#7C3AED',
+                        'accent-lime': '#84CC16',
+                        'slate-text': '#0F172A',
+                        'slate-border': '#E2E8F0'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'blob-morph': 'blobMorph 20s ease-in-out infinite',
+                        'stagger-up': 'staggerUp 0.6s ease-out forwards',
+                        'magnetic': 'magnetic 0.3s ease-out'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(10, 102, 194, 0.4)' },
+                            '50%': { boxShadow: '0 0 0 20px rgba(10, 102, 194, 0)' }
+                        },
+                        blobMorph: {
+                            '0%, 100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+                            '50%': { borderRadius: '30% 60% 70% 40% / 50% 60% 30% 60%' }
+                        },
+                        staggerUp: {
+                            from: { opacity: '0', transform: 'translateY(20px)' },
+                            to: { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        magnetic: {
+                            '0%': { transform: 'translate(0, 0)' },
+                            '100%': { transform: 'translate(var(--x, 0), var(--y, 0))' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .gradient-ocean {
+            background: linear-gradient(135deg, #0A66C2 0%, #06B6D4 100%);
+        }
+        
+        .gradient-aurora {
+            background: linear-gradient(135deg, #1F6FEB 0%, #7C3AED 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0A66C2 0%, #06B6D4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .blob-bg {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, #06B6D4, #7C3AED);
+            opacity: 0.1;
+            animation: blob-morph 20s infinite;
+            filter: blur(40px);
+        }
+        
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .skill-progress {
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float,
+            .animate-pulse-glow,
+            .animate-blob-morph,
+            .blob-bg {
+                animation: none;
+            }
+            
+            .project-card:hover {
+                transform: translateY(-4px);
+            }
+        }
+        
+        .navbar-underline {
+            position: relative;
+        }
+        
+        .navbar-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: linear-gradient(135deg, #0A66C2 0%, #06B6D4 100%);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .navbar-underline:hover::after,
+        .navbar-underline.active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="font-inter text-slate-text bg-white">
+    
+    <!-- @COMPONENT: NavBar -->
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-50 glass border-b border-slate-border/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-ocean flex items-center justify-center text-white font-bold text-lg">
+                        AR
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="navbar-underline active px-3 py-2 text-sm font-medium text-slate-text hover:text-primary-blue transition-colors" data-nav="home">Home</a>
+                        <a href="#about" class="navbar-underline px-3 py-2 text-sm font-medium text-slate-text hover:text-primary-blue transition-colors" data-nav="about">About</a>
+                        <a href="#skills" class="navbar-underline px-3 py-2 text-sm font-medium text-slate-text hover:text-primary-blue transition-colors" data-nav="skills">Skills</a>
+                        <a href="#projects" class="navbar-underline px-3 py-2 text-sm font-medium text-slate-text hover:text-primary-blue transition-colors" data-nav="projects">Projects</a>
+                        <a href="#contact" class="navbar-underline px-3 py-2 text-sm font-medium text-slate-text hover:text-primary-blue transition-colors" data-nav="contact">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Social Icons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="https://www.instagram.com/ahmed_nova_extention/" target="_blank" class="text-slate-text hover:text-primary-blue transition-colors p-2 rounded-lg hover:bg-slate-border/30">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ahmed-ur-rehman-02325b361/" target="_blank" class="text-slate-text hover:text-primary-blue transition-colors p-2 rounded-lg hover:bg-slate-border/30">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.fiverr.com/users/ahmedpytech/" target="_blank" class="text-slate-text hover:text-primary-blue transition-colors p-2 rounded-lg hover:bg-slate-border/30">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13.639 11.928L14.556 14H16l-1.639-3.928h-1.722zM19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5.361 14h-1.639L11.083 14H9.639L8.722 17H7.083l2.278-6H11l2.278 6H19v-3h-2v-2h2V9h-2V7h2V5H5v2h2v2H5v3h2v2H5v3h8.639z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61573036478049" target="_blank" class="text-slate-text hover:text-primary-blue transition-colors p-2 rounded-lg hover:bg-slate-border/30">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    
+                    <!-- Install App Button -->
+                    <button id="installBtn" class="hidden px-3 py-2 bg-primary-blue text-white rounded-lg text-sm font-medium hover:bg-primary-blue/90 transition-colors">
+                        Install App
+                    </button>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="p-2 rounded-lg text-slate-text hover:text-primary-blue transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-50 md:hidden">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-8">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-ocean flex items-center justify-center text-white font-bold text-lg">
+                        AR
+                    </div>
+                    <button id="closeMobileMenu" class="p-2 rounded-lg text-slate-text hover:text-primary-blue transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <nav class="space-y-4">
+                    <a href="#home" class="block px-4 py-3 text-lg font-medium text-slate-text hover:text-primary-blue hover:bg-slate-border/30 rounded-xl transition-all mobile-nav-link" data-nav="home">Home</a>
+                    <a href="#about" class="block px-4 py-3 text-lg font-medium text-slate-text hover:text-primary-blue hover:bg-slate-border/30 rounded-xl transition-all mobile-nav-link" data-nav="about">About</a>
+                    <a href="#skills" class="block px-4 py-3 text-lg font-medium text-slate-text hover:text-primary-blue hover:bg-slate-border/30 rounded-xl transition-all mobile-nav-link" data-nav="skills">Skills</a>
+                    <a href="#projects" class="block px-4 py-3 text-lg font-medium text-slate-text hover:text-primary-blue hover:bg-slate-border/30 rounded-xl transition-all mobile-nav-link" data-nav="projects">Projects</a>
+                    <a href="#contact" class="block px-4 py-3 text-lg font-medium text-slate-text hover:text-primary-blue hover:bg-slate-border/30 rounded-xl transition-all mobile-nav-link" data-nav="contact">Contact</a>
+                </nav>
+                
+                <div class="mt-8 pt-8 border-t border-slate-border">
+                    <div class="flex justify-center space-x-6">
+                        <a href="https://www.instagram.com/ahmed_nova_extention/" target="_blank" class="text-slate-text hover:text-primary-blue transition-colors p-3 rounded-xl hover:bg-slate-border/30">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ahmed-ur-rehman-02325b361/" target="_blank" class="text-slate-text hover:text-primary-blue transition-colors p-3 rounded-xl hover:bg-slate-border/30">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.fiverr.com/users/ahmedpytech/" target="_blank" class="text-slate-text hover:text-primary-blue transition-colors p-3 rounded-xl hover:bg-slate-border/30">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M13.639 11.928L14.556 14H16l-1.639-3.928h-1.722zM19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5.361 14h-1.639L11.083 14H9.639L8.722 17H7.083l2.278-6H11l2.278 6H19v-3h-2v-2h2V9h-2V7h2V5H5v2h2v2H5v3h2v2H5v3h8.639z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61573036478049" target="_blank" class="text-slate-text hover:text-primary-blue transition-colors p-3 rounded-xl hover:bg-slate-border/30">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: NavBar -->
+    
+    <!-- @COMPONENT: PageTransition -->
+    <main class="relative">
+        
+        <!-- @COMPONENT: Hero Section -->
+        <!-- HOME SECTION -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-white via-slate-50/30 to-accent-cyan/5">
+            <!-- Animated Background Blobs -->
+            <div class="blob-bg top-10 left-10"></div>
+            <div class="blob-bg bottom-20 right-20" style="animation-delay: -10s;"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Text Content -->
+                    <div class="space-y-8 text-center lg:text-left">
+                        <div class="space-y-4">
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-text leading-tight">
+                                Welcome, my name is 
+                                <span class="gradient-text">Ahmed ur Rehman</span> 
+                                and I am a 
+                                <span class="gradient-text">Tech Enthusiast</span>
+                            </h1>
+                            <p class="text-xl text-slate-text/70 max-w-2xl leading-relaxed">
+                                Full-stack web & AI engineer crafting modern products with performance, polish, and personality.
+                            </p>
+                        </div>
+                        
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <button class="magnetic-btn px-8 py-4 bg-gradient-ocean text-white rounded-2xl font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 animate-pulse-glow">
+                                View Projects
+                            </button>
+                            <a href="https://wa.me/923353083656" target="_blank" class="magnetic-btn px-8 py-4 border-2 border-primary-blue text-primary-blue rounded-2xl font-semibold text-lg hover:bg-primary-blue hover:text-white transition-all duration-300 text-center">
+                                Hire Me on WhatsApp
+                            </a>
+                        </div>
+                        
+                        <!-- Social Icons Row -->
+                        <div class="flex justify-center lg:justify-start space-x-6 pt-8">
+                            <a href="https://www.instagram.com/ahmed_nova_extention/" target="_blank" class="group p-3 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110" title="Instagram">
+                                <svg class="w-6 h-6 text-slate-text group-hover:text-pink-500 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/ahmed-ur-rehman-02325b361/" target="_blank" class="group p-3 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110" title="LinkedIn">
+                                <svg class="w-6 h-6 text-slate-text group-hover:text-primary-blue transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                            </a>
+                            <a href="https://www.fiverr.com/users/ahmedpytech/" target="_blank" class="group p-3 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110" title="Fiverr">
+                                <svg class="w-6 h-6 text-slate-text group-hover:text-green-500 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.639 11.928L14.556 14H16l-1.639-3.928h-1.722zM19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5.361 14h-1.639L11.083 14H9.639L8.722 17H7.083l2.278-6H11l2.278 6H19v-3h-2v-2h2V9h-2V7h2V5H5v2h2v2H5v3h2v2H5v3h8.639z"/>
+                                </svg>
+                            </a>
+                            <a href="https://www.facebook.com/profile.php?id=61573036478049" target="_blank" class="group p-3 rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110" title="Facebook">
+                                <svg class="w-6 h-6 text-slate-text group-hover:text-blue-600 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Professional Image -->
+                    <div class="flex justify-center lg:justify-end">
+                        <div class="relative">
+                            <div class="animate-float">
+                                <!-- Ahmed's Professional Photo -->
+                                <img src="data:image/jpeg;base64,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8zPJZ36DKPD+lH6z4Z/qvoP9S/w+h3/APTWcAdf4QS/w52TlNNtNS9l4B35V99iIuhzXJNNJFnhVb44/BfQfxZktQa61dGKnmfPNEz7SIiP2TjhveKP+o3bO10bhSdq7dFMHOPjhpRAQF5Fh/vRVL6VbepQ6cYxvxE5W7ToAc7hERZYvVmXfVrPq/V9dtjFJBi+zcOZT80yt6YK2VXZ31/sXRERnOST27e7jFEVnbx/CIiLr/EREBREREBERAREQEREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBREREBERAREQEREBERAREQEREBERB//2Q==" 
+                                     alt="Ahmed ur Rehman - Professional Photo" 
+                                     class="w-80 h-80 object-cover rounded-2xl shadow-2xl ring-4 ring-white/50 hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <!-- Glow ring effect -->
+                            <div class="absolute -inset-1 bg-gradient-ocean rounded-2xl blur opacity-20 animate-pulse-glow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Hero Section -->
+        
+        <!-- @COMPONENT: About Section -->
+        <!-- ABOUT SECTION -->
+        <section id="about" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl sm:text-5xl font-bold text-slate-text mb-6">
+                        About <span class="gradient-text">Me</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-ocean mx-auto mb-8"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Professional Description -->
+                    <div class="space-y-6">
+                        <div class="glass p-8 rounded-2xl shadow-lg">
+                            <h3 class="text-2xl font-semibold text-slate-text mb-4">Professional Journey</h3>
+                            <div class="space-y-4 text-slate-text/80">
+                                <p>With <strong>2 years of experience in development</strong>, I have established myself as a versatile <strong>Full Stack Web Developer and Full Stack AI Engineer</strong>.</p>
+                                
+                                <p>I am skilled in cutting-edge <strong>No-Code Platforms like Vapi, n8n, Relevance AI, and Twilio</strong>, enabling rapid prototyping and deployment of complex solutions.</p>
+                                
+                                <p>My technical expertise spans <strong>Python, React, Next.js, HTML, CSS, JavaScript, Node.js, Express.js, MongoDB, and databases</strong>, providing a comprehensive foundation for full-stack development.</p>
+                                
+                                <p>As an <strong>AI Agent Development Expert</strong>, I specialize in building and deploying advanced AI voice/chat agents with real-time integrations, leveraging <strong>3 years of experience as a Prompt Engineer</strong>.</p>
+                                
+                                <p class="font-medium text-primary-blue">I am passionate about building advanced applications, solving technical challenges, and creating scalable solutions that make a real impact.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Strip -->
+                    <div class="space-y-8">
+                        <!-- Professional Tech Workspace Image -->
+                        <!-- A modern web development workspace with multiple monitors showing code -->
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                             alt="Modern web development workspace" 
+                             class="rounded-2xl shadow-lg w-full h-auto">
+                        
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="text-center glass p-6 rounded-2xl">
+                                <div class="text-3xl font-bold gradient-text" data-counter="2">0</div>
+                                <div class="text-sm text-slate-text/70 font-medium">Years Experience</div>
+                            </div>
+                            <div class="text-center glass p-6 rounded-2xl">
+                                <div class="text-3xl font-bold gradient-text" data-counter="50">0</div>
+                                <div class="text-sm text-slate-text/70 font-medium">Projects</div>
+                            </div>
+                            <div class="text-center glass p-6 rounded-2xl">
+                                <div class="text-3xl font-bold gradient-text" data-counter="25">0</div>
+                                <div class="text-sm text-slate-text/70 font-medium">Clients</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Career Timeline -->
+                        <div class="glass p-6 rounded-2xl">
+                            <h4 class="text-xl font-semibold text-slate-text mb-4">Career Highlights</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-3 h-3 bg-gradient-ocean rounded-full mt-2 flex-shrink-0"></div>
+                                    <div>
+                                        <h5 class="font-semibold text-slate-text">AI Agent Development Expert</h5>
+                                        <p class="text-sm text-slate-text/70">Specializing in advanced AI voice/chat agents with real-time integrations</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-3 h-3 bg-gradient-aurora rounded-full mt-2 flex-shrink-0"></div>
+                                    <div>
+                                        <h5 class="font-semibold text-slate-text">Full Stack Developer</h5>
+                                        <p class="text-sm text-slate-text/70">Building scalable web applications with modern tech stacks</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-3 h-3 bg-accent-lime rounded-full mt-2 flex-shrink-0"></div>
+                                    <div>
+                                        <h5 class="font-semibold text-slate-text">Prompt Engineer</h5>
+                                        <p class="text-sm text-slate-text/70">3+ years optimizing AI models and prompts for optimal performance</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: About Section -->
+        
+        <!-- @COMPONENT: Skills Section -->
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="py-20 bg-gradient-to-br from-slate-50/50 to-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl sm:text-5xl font-bold text-slate-text mb-6">
+                        My <span class="gradient-text">Skills</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-ocean mx-auto mb-8"></div>
+                    <p class="text-xl text-slate-text/70 max-w-3xl mx-auto">
+                        A comprehensive toolkit spanning full-stack development, AI engineering, and no-code platforms
+                    </p>
+                </div>
+                
+                <!-- Filter Pills -->
+                <div class="flex justify-center mb-12">
+                    <div class="bg-white rounded-2xl p-2 shadow-lg">
+                        <div class="flex flex-wrap gap-2">
+                            <button class="skill-filter px-6 py-2 rounded-xl font-medium transition-all active" data-filter="all">All</button>
+                            <button class="skill-filter px-6 py-2 rounded-xl font-medium transition-all" data-filter="frontend">Frontend</button>
+                            <button class="skill-filter px-6 py-2 rounded-xl font-medium transition-all" data-filter="backend">Backend</button>
+                            <button class="skill-filter px-6 py-2 rounded-xl font-medium transition-all" data-filter="ai">AI</button>
+                            <button class="skill-filter px-6 py-2 rounded-xl font-medium transition-all" data-filter="nocode">No-Code</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Skills Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="skillsGrid">
+                    
+                    <!-- React -->
+                    <div class="skill-card glass p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2" data-category="frontend">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-ocean rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 10.11c1.03 0 1.87.84 1.87 1.89s-.84 1.85-1.87 1.85c-1.03 0-1.87-.82-1.87-1.85s.84-1.89 1.87-1.89zM7.37 20c.63.38 2.01-.2 3.6-1.7-.52-.59-1.03-1.23-1.51-1.9a22.7 22.7 0 0 1-2.4-.36c-.51 2.14-.32 3.61.31 3.96zm.71-5.74l-.29-.51c-.11.29-.22.58-.29.86.27.06.57.11.88.16l-.3-.51zm6.54-.76l.81-1.5-.81-1.5c-.3-.53-.62-1-.91-1.47C13.17 9 12.6 9 12 9s-1.17 0-1.71.03c-.29.47-.61.94-.91 1.47L8.57 12l.81 1.5c.3.53.62 1 .91 1.47.54.03 1.11.03 1.71.03s1.17 0 1.71-.03c.29-.47.61-.94.91-1.47zM12 6.78c-.19.22-.39.45-.59.72h1.18c-.2-.27-.4-.5-.59-.72zm0 10.44c.19-.22.39-.45.59-.72h-1.18c.2.27.4.5.59.72zM16.62 4c-.62-.38-2 .2-3.59 1.7.52.59 1.03 1.23 1.51 1.9.82.08 1.63.2 2.4.36.51-2.14.32-3.61-.32-3.96zm-.7 5.74l.29.51c.11-.29.22-.58.29-.86-.27-.06-.57-.11-.88-.16l.3.51zm1.45-7.05c1.47.84 1.63 3.05 1.01 5.63 2.54.75 4.37 1.99 4.37 3.68s-1.83 2.93-4.37 3.68c.62 2.58.46 4.79-1.01 5.63-1.46.84-3.45-.12-5.37-1.95-1.92 1.83-3.91 2.79-5.37 1.95-1.47-.84-1.63-3.05-1.01-5.63-2.54-.75-4.37-1.99-4.37-3.68s1.83-2.93 4.37-3.68c-.62-2.58-.46-4.79 1.01-5.63 1.46-.84 3.45.12 5.37 1.95 1.92-1.83 3.91-2.79 5.37-1.95zm-1.6 7.74c-.51-.24-1.05-.5-1.6-.77-.14.28-.3.55-.46.82.65.32 1.31.66 1.92 1.01.13-.35.24-.71.3-1.06zm-9.29.06c.06.35.17.71.3 1.06.61-.35 1.27-.69 1.92-1.01-.16-.27-.32-.54-.46-.82-.55.27-1.09.53-1.6.77z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-accent-cyan/20 text-accent-cyan rounded-lg">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-text mb-2">React</h3>
+                        <p class="text-sm text-slate-text/70 mb-4">Modern component-based UI library</p>
+                        <div class="w-full bg-slate-border rounded-full h-2">
+                            <div class="skill-progress bg-gradient-ocean h-2 rounded-full" data-width="95"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Next.js -->
+                    <div class="skill-card glass p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2" data-category="frontend">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-aurora rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M11.5725 0c-.1763 0-.3098.0013-.3584.0067-.0516.0053-.2159.021-.3636.0328-3.4088.3073-6.6017 2.1463-8.624 4.9728C1.1004 6.584.3802 8.3666.1082 10.255c-.0962.659-.108.8537-.108 1.7474s.012 1.0884.108 1.7476c.652 4.506 3.8591 8.2919 8.2087 9.6945.7789.2511 1.6.4223 2.5337.5255.3636.04 1.9354.04 2.299 0 1.6117-.1783 2.9772-.577 4.3237-1.2643.2065-.1056.2464-.1337.2183-.1573-.0188-.0139-.8987-1.1938-1.9543-2.62l-1.919-2.592-2.4047-3.5583c-1.3231-1.9564-2.4117-3.556-2.4211-3.556-.0094-.0026-.0187 1.5787-.0235 3.509-.0067 3.3802-.0093 3.5162-.0516 3.596-.061.115-.108.1618-.2064.2134-.075.0374-.1408.0445-.5429.0445h-.4570l-.089-.0905c-.0375-.0537-.0768-.1249-.0876-.1618-.0081-.0374-.0124-1.0991-.0124-2.3478V8.703l.0188-.0874c.0114-.0626.0739-.1249.1601-.1618.0674-.0282.0876-.0374.5005-.0374.4570 0 .5429.0187.6569.1249.0328.0282 1.3697 2.0324 2.9699 4.4538l2.9157 4.3973L18.6676 19.8373c.017-.0183 1.0791-1.6284 2.3608-3.5795L23.283 12.8546V8.703c0-2.2488-.0063-4.0815-.0125-4.0815-.0063 0-.0125.0018-.0125.0043v3.7382l-1.9532-2.9699L19.32 1.9372l-.0408-.0631c-.0121-.0188-.0489-.0631-.0822-.0982L19.1792.7565c-.0644-.0631-.2183-.1249-.4570-.1874C18.4598.5142 18.2295.5142 11.5725 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-accent-purple/20 text-accent-purple rounded-lg">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-text mb-2">Next.js</h3>
+                        <p class="text-sm text-slate-text/70 mb-4">Full-stack React framework</p>
+                        <div class="w-full bg-slate-border rounded-full h-2">
+                            <div class="skill-progress bg-gradient-aurora h-2 rounded-full" data-width="90"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Python -->
+                    <div class="skill-card glass p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2" data-category="backend ai">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-ocean rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-accent-cyan/20 text-accent-cyan rounded-lg">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-text mb-2">Python</h3>
+                        <p class="text-sm text-slate-text/70 mb-4">Versatile programming language</p>
+                        <div class="w-full bg-slate-border rounded-full h-2">
+                            <div class="skill-progress bg-gradient-ocean h-2 rounded-full" data-width="92"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- JavaScript -->
+                    <div class="skill-card glass p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2" data-category="frontend backend">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-accent-lime rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-accent-lime/20 text-accent-lime rounded-lg">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-text mb-2">JavaScript</h3>
+                        <p class="text-sm text-slate-text/70 mb-4">Dynamic web programming</p>
+                        <div class="w-full bg-slate-border rounded-full h-2">
+                            <div class="skill-progress bg-accent-lime h-2 rounded-full" data-width="95"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Agent Development -->
+                    <div class="skill-card glass p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2" data-category="ai">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-aurora rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-accent-purple/20 text-accent-purple rounded-lg">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-text mb-2">AI Agent Development</h3>
+                        <p class="text-sm text-slate-text/70 mb-4">Advanced AI voice/chat agents</p>
+                        <div class="w-full bg-slate-border rounded-full h-2">
+                            <div class="skill-progress bg-gradient-aurora h-2 rounded-full" data-width="90"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Vapi -->
+                    <div class="skill-card glass p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2" data-category="nocode ai">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-ocean rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-accent-cyan/20 text-accent-cyan rounded-lg">Advanced</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-text mb-2">Vapi</h3>
+                        <p class="text-sm text-slate-text/70 mb-4">Voice AI platform integration</p>
+                        <div class="w-full bg-slate-border rounded-full h-2">
+                            <div class="skill-progress bg-gradient-ocean h-2 rounded-full" data-width="85"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Node.js -->
+                    <div class="skill-card glass p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2" data-category="backend">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-accent-lime rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.570,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-accent-lime/20 text-accent-lime rounded-lg">Advanced</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-text mb-2">Node.js</h3>
+                        <p class="text-sm text-slate-text/70 mb-4">Server-side JavaScript runtime</p>
+                        <div class="w-full bg-slate-border rounded-full h-2">
+                            <div class="skill-progress bg-accent-lime h-2 rounded-full" data-width="88"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- MongoDB -->
+                    <div class="skill-card glass p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2" data-category="backend">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-aurora rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-accent-purple/20 text-accent-purple rounded-lg">Advanced</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-text mb-2">MongoDB</h3>
+                        <p class="text-sm text-slate-text/70 mb-4">NoSQL database</p>
+                        <div class="w-full bg-slate-border rounded-full h-2">
+                            <div class="skill-progress bg-gradient-aurora h-2 rounded-full" data-width="85"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Skills Section -->
+        
+        <!-- @COMPONENT: Projects Section -->
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl sm:text-5xl font-bold text-slate-text mb-6">
+                        Featured <span class="gradient-text">Projects</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-ocean mx-auto mb-8"></div>
+                    <p class="text-xl text-slate-text/70 max-w-3xl mx-auto">
+                        Innovative solutions showcasing expertise in AI, web development, and modern technologies
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Callmint Project -->
+                    <div class="project-card group glass rounded-2xl overflow-hidden shadow-lg">
+                        <!-- Abstract geometric patterns for tech project representation -->
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                             alt="Abstract geometric patterns representing modern tech interface" 
+                             class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-semibold text-slate-text">Callmint</h3>
+                                <div class="flex space-x-2">
+                                    <span class="text-xs px-2 py-1 bg-accent-cyan/20 text-accent-cyan rounded-lg">AI</span>
+                                    <span class="text-xs px-2 py-1 bg-accent-purple/20 text-accent-purple rounded-lg">Voice</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-text/70 mb-6">AI-first calling platform with advanced voice recognition and intelligent conversation capabilities.</p>
+                            <a href="https://callmint.vercel.app" target="_blank" class="magnetic-btn w-full bg-gradient-ocean text-white py-3 rounded-xl font-semibold text-center block hover:shadow-lg transition-all duration-300">
+                                View Live Project
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Jarvis Ahmed Project -->
+                    <div class="project-card group glass rounded-2xl overflow-hidden shadow-lg">
+                        <!-- Modern web development setup visualization -->
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                             alt="Modern web development setup with code on multiple screens" 
+                             class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-semibold text-slate-text">Jarvis Ahmed</h3>
+                                <div class="flex space-x-2">
+                                    <span class="text-xs px-2 py-1 bg-accent-lime/20 text-accent-lime rounded-lg">React</span>
+                                    <span class="text-xs px-2 py-1 bg-accent-cyan/20 text-accent-cyan rounded-lg">AI</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-text/70 mb-6">Voice assistant demo showcasing natural language processing and intelligent conversation flows.</p>
+                            <a href="https://jarvis-ahmed.netlify.app" target="_blank" class="magnetic-btn w-full bg-gradient-aurora text-white py-3 rounded-xl font-semibold text-center block hover:shadow-lg transition-all duration-300">
+                                View Live Project
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- IntelliPro Project -->
+                    <div class="project-card group glass rounded-2xl overflow-hidden shadow-lg">
+                        <!-- Abstract geometric patterns for automation tools -->
+                        <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                             alt="Abstract geometric patterns representing automation and smart tools" 
+                             class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-semibold text-slate-text">IntelliPro</h3>
+                                <div class="flex space-x-2">
+                                    <span class="text-xs px-2 py-1 bg-accent-purple/20 text-accent-purple rounded-lg">Automation</span>
+                                    <span class="text-xs px-2 py-1 bg-accent-lime/20 text-accent-lime rounded-lg">Tools</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-text/70 mb-6">Smart automation toolkit designed to streamline workflows and enhance productivity.</p>
+                            <a href="https://intellipro-ahmed.netlify.app" target="_blank" class="magnetic-btn w-full bg-gradient-ocean text-white py-3 rounded-xl font-semibold text-center block hover:shadow-lg transition-all duration-300">
+                                View Live Project
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Cognivox AI (Vercel) Project -->
+                    <div class="project-card group glass rounded-2xl overflow-hidden shadow-lg">
+                        <!-- Professional tech workspace representing AI development -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                             alt="Professional tech workspace setup for AI development" 
+                             class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-semibold text-slate-text">Cognivox AI</h3>
+                                <div class="flex space-x-2">
+                                    <span class="text-xs px-2 py-1 bg-accent-cyan/20 text-accent-cyan rounded-lg">AI</span>
+                                    <span class="text-xs px-2 py-1 bg-accent-purple/20 text-accent-purple rounded-lg">Chat</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-text/70 mb-6">Conversational AI web application with advanced natural language understanding capabilities.</p>
+                            <a href="https://cognivoxai.vercel.app" target="_blank" class="magnetic-btn w-full bg-gradient-aurora text-white py-3 rounded-xl font-semibold text-center block hover:shadow-lg transition-all duration-300">
+                                View Live Project
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Cognivox AI (Netlify) Project -->
+                    <div class="project-card group glass rounded-2xl overflow-hidden shadow-lg">
+                        <!-- Abstract geometric patterns for alternate deployment -->
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                             alt="Abstract geometric patterns representing cloud deployment" 
+                             class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-semibold text-slate-text">Cognivox AI (Alt)</h3>
+                                <div class="flex space-x-2">
+                                    <span class="text-xs px-2 py-1 bg-accent-lime/20 text-accent-lime rounded-lg">Deploy</span>
+                                    <span class="text-xs px-2 py-1 bg-accent-cyan/20 text-accent-cyan rounded-lg">Cloud</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-text/70 mb-6">Alternative deployment of the Cognivox AI platform showcasing multi-environment support.</p>
+                            <a href="https://cognivoxai.netlify.app" target="_blank" class="magnetic-btn w-full bg-gradient-ocean text-white py-3 rounded-xl font-semibold text-center block hover:shadow-lg transition-all duration-300">
+                                View Live Project
+                            </a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Projects Section -->
+        
+        <!-- @COMPONENT: Contact Section -->
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed ur Rehman — Tech Enthusiast | Full-Stack & AI</title>
+    <meta name="description" content="Full-stack web & AI engineer building fast, modern, and scalable products. React, Python, Node, AI agents, no-code workflows.">
+    
+    <!-- OpenGraph Meta -->
+    <meta property="og:title" content="Ahmed ur Rehman — Tech Enthusiast | Full-Stack & AI">
+    <meta property="og:description" content="Full-stack web & AI engineer building fast, modern, and scalable products.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A66C2'/><text x='50' y='65' font-family='Arial,sans-serif' font-size='40' font-weight='bold' text-anchor='middle' fill='white'>AR</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-blue': '#0A66C2',
+                        'royal-blue': '#1F6FEB',
+                        'accent-cyan': '#06B6D4',
+                        'accent-purple': '#7C3AED',
+                        'accent-lime': '#84CC16'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+                        'blob-morph': 'blob-morph 8s ease-in-out infinite',
+                        'fade-up': 'fade-up 0.6s ease-out forwards',
+                        'stagger-fade': 'stagger-fade 0.8s ease-out forwards'
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        'pulse-glow': {
+                            '0%': { boxShadow: '0 0 0 0 rgba(10, 102, 194, 0.4)' },
+                            '100%': { boxShadow: '0 0 0 20px rgba(10, 102, 194, 0)' }
+                        },
+                        'blob-morph': {
+                            '0%, 100%': { borderRadius: '60% 40% 30% 70%/60% 30% 70% 40%' },
+                            '50%': { borderRadius: '30% 60% 70% 40%/50% 60% 30% 60%' }
+                        },
+                        'fade-up': {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        'stagger-fade': {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="font-inter bg-white text-slate-900 overflow-x-hidden">
+    
+    <!-- Navigation -->
+    <!-- @COMPONENT: NavBar [sticky navigation with active route highlighting] -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <div class="w-10 h-10 bg-gradient-to-br from-deep-blue to-accent-cyan rounded-xl flex items-center justify-center text-white font-bold text-lg">
+                        AR
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link active relative px-3 py-2 text-sm font-medium text-slate-700 hover:text-deep-blue transition-colors duration-200" data-page="home">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-deep-blue transform scale-x-0 transition-transform duration-200 origin-left"></span>
+                    </a>
+                    <a href="#about" class="nav-link relative px-3 py-2 text-sm font-medium text-slate-700 hover:text-deep-blue transition-colors duration-200" data-page="about">
+                        About
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-deep-blue transform scale-x-0 transition-transform duration-200 origin-left"></span>
+                    </a>
+                    <a href="#skills" class="nav-link relative px-3 py-2 text-sm font-medium text-slate-700 hover:text-deep-blue transition-colors duration-200" data-page="skills">
+                        Skills
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-deep-blue transform scale-x-0 transition-transform duration-200 origin-left"></span>
+                    </a>
+                    <a href="#projects" class="nav-link relative px-3 py-2 text-sm font-medium text-slate-700 hover:text-deep-blue transition-colors duration-200" data-page="projects">
+                        Projects
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-deep-blue transform scale-x-0 transition-transform duration-200 origin-left"></span>
+                    </a>
+                    <a href="#contact" class="nav-link relative px-3 py-2 text-sm font-medium text-slate-700 hover:text-deep-blue transition-colors duration-200" data-page="contact">
+                        Contact
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-deep-blue transform scale-x-0 transition-transform duration-200 origin-left"></span>
+                    </a>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="https://www.instagram.com/ahmed_nova_extention/" target="_blank" class="text-slate-600 hover:text-accent-purple transition-colors duration-200">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ahmed-ur-rehman-02325b361/" target="_blank" class="text-slate-600 hover:text-deep-blue transition-colors duration-200">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://www.fiverr.com/users/ahmedpytech/" target="_blank" class="text-slate-600 hover:text-accent-lime transition-colors duration-200">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61573036478049" target="_blank" class="text-slate-600 hover:text-royal-blue transition-colors duration-200">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:text-deep-blue transition-colors duration-200">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <div class="absolute inset-0 bg-black/50" id="mobile-menu-backdrop"></div>
+        <div class="absolute right-0 top-0 h-full w-80 bg-white shadow-2xl">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-8">
+                    <div class="w-10 h-10 bg-gradient-to-br from-deep-blue to-accent-cyan rounded-xl flex items-center justify-center text-white font-bold text-lg">
+                        AR
+                    </div>
+                    <button id="mobile-menu-close" class="p-2 text-slate-600 hover:text-deep-blue transition-colors duration-200">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <a href="#home" class="mobile-nav-link block px-4 py-3 text-lg font-medium text-slate-700 hover:text-deep-blue hover:bg-slate-50 rounded-xl transition-all duration-200" data-page="home">Home</a>
+                    <a href="#about" class="mobile-nav-link block px-4 py-3 text-lg font-medium text-slate-700 hover:text-deep-blue hover:bg-slate-50 rounded-xl transition-all duration-200" data-page="about">About</a>
+                    <a href="#skills" class="mobile-nav-link block px-4 py-3 text-lg font-medium text-slate-700 hover:text-deep-blue hover:bg-slate-50 rounded-xl transition-all duration-200" data-page="skills">Skills</a>
+                    <a href="#projects" class="mobile-nav-link block px-4 py-3 text-lg font-medium text-slate-700 hover:text-deep-blue hover:bg-slate-50 rounded-xl transition-all duration-200" data-page="projects">Projects</a>
+                    <a href="#contact" class="mobile-nav-link block px-4 py-3 text-lg font-medium text-slate-700 hover:text-deep-blue hover:bg-slate-50 rounded-xl transition-all duration-200" data-page="contact">Contact</a>
+                </div>
+                
+                <div class="mt-8 pt-8 border-t border-slate-200">
+                    <div class="flex justify-center space-x-6">
+                        <a href="https://www.instagram.com/ahmed_nova_extention/" target="_blank" class="text-slate-600 hover:text-accent-purple transition-colors duration-200">
+                            <i data-lucide="instagram" class="w-6 h-6"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ahmed-ur-rehman-02325b361/" target="_blank" class="text-slate-600 hover:text-deep-blue transition-colors duration-200">
+                            <i data-lucide="linkedin" class="w-6 h-6"></i>
+                        </a>
+                        <a href="https://www.fiverr.com/users/ahmedpytech/" target="_blank" class="text-slate-600 hover:text-accent-lime transition-colors duration-200">
+                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61573036478049" target="_blank" class="text-slate-600 hover:text-royal-blue transition-colors duration-200">
+                            <i data-lucide="facebook" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: NavBar -->
+    
+    <!-- Main Content Container -->
+    <main id="main-content" class="pt-16">
+        
+        <!-- Home Page -->
+        <!-- @COMPONENT: HomePage [hero section with animated elements] -->
+        <section id="home" class="page-section min-h-screen relative overflow-hidden">
+            <!-- Animated Background Blobs -->
+            <div class="absolute inset-0 -z-10">
+                <div class="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-deep-blue/20 to-accent-cyan/20 rounded-full animate-blob-morph"></div>
+                <div class="absolute top-40 right-20 w-96 h-96 bg-gradient-to-br from-accent-purple/20 to-royal-blue/20 rounded-full animate-blob-morph" style="animation-delay: -2s;"></div>
+                <div class="absolute bottom-20 left-1/3 w-80 h-80 bg-gradient-to-br from-accent-lime/20 to-accent-cyan/20 rounded-full animate-blob-morph" style="animation-delay: -4s;"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 h-screen flex items-center">
+                <div class="grid lg:grid-cols-2 gap-12 items-center w-full">
+                    <!-- Left: Text Content -->
+                    <div class="space-y-8 animate-fade-up">
+                        <div class="space-y-4">
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                                Welcome, my name is 
+                                <span class="bg-gradient-to-r from-deep-blue to-accent-cyan bg-clip-text text-transparent">
+                                    Ahmed ur Rehman
+                                </span>
+                                and I am a 
+                                <span class="bg-gradient-to-r from-accent-purple to-royal-blue bg-clip-text text-transparent">
+                                    Tech Enthusiast
+                                </span>.
+                            </h1>
+                            <p class="text-xl text-slate-600 leading-relaxed">
+                                Full-stack web & AI engineer crafting modern products with performance, polish, and personality.
+                            </p>
+                        </div>
+                        
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="cta-button-primary magnetic-btn px-8 py-4 bg-gradient-to-r from-deep-blue to-accent-cyan text-white font-semibold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 animate-pulse-glow" data-target="projects">
+                                View Projects
+                                <i data-lucide="arrow-right" class="w-5 h-5 ml-2 inline"></i>
+                            </button>
+                            <a href="https://wa.me/923353083656" target="_blank" class="cta-button-secondary magnetic-btn px-8 py-4 border-2 border-deep-blue text-deep-blue font-semibold rounded-2xl hover:bg-deep-blue hover:text-white transition-all duration-300">
+                                Hire Me on WhatsApp
+                                <i data-lucide="message-circle" class="w-5 h-5 ml-2 inline"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Social Links Row -->
+                        <div class="flex items-center space-x-6 pt-4">
+                            <span class="text-sm text-slate-500 font-medium">Follow me:</span>
+                            <div class="flex space-x-4">
+                                <a href="https://www.instagram.com/ahmed_nova_extention/" target="_blank" class="social-link p-3 bg-white/80 backdrop-blur rounded-xl border border-slate-200 text-slate-600 hover:text-accent-purple hover:border-accent-purple/30 hover:bg-accent-purple/5 transition-all duration-300 group">
+                                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                                </a>
+                                <a href="https://www.linkedin.com/in/ahmed-ur-rehman-02325b361/" target="_blank" class="social-link p-3 bg-white/80 backdrop-blur rounded-xl border border-slate-200 text-slate-600 hover:text-deep-blue hover:border-deep-blue/30 hover:bg-deep-blue/5 transition-all duration-300 group">
+                                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                </a>
+                                <a href="https://www.fiverr.com/users/ahmedpytech/" target="_blank" class="social-link p-3 bg-white/80 backdrop-blur rounded-xl border border-slate-200 text-slate-600 hover:text-accent-lime hover:border-accent-lime/30 hover:bg-accent-lime/5 transition-all duration-300 group">
+                                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                                </a>
+                                <a href="https://www.facebook.com/profile.php?id=61573036478049" target="_blank" class="social-link p-3 bg-white/80 backdrop-blur rounded-xl border border-slate-200 text-slate-600 hover:text-royal-blue hover:border-royal-blue/30 hover:bg-royal-blue/5 transition-all duration-300 group">
+                                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Profile Image -->
+                    <div class="flex justify-center lg:justify-end">
+                        <div class="relative">
+                            <!-- Professional photo from the uploaded image showing Ahmed in traditional blue attire outdoors with greenery background -->
+                            <div class="relative animate-float">
+                                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5/ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed ur Rehman — Tech Enthusiast | Full-Stack & AI</title>
+    <meta name="description" content="Full-stack web & AI engineer building fast, modern, and scalable products. React, Python, Node, AI agents, no-code workflows.">
+    
+    <!-- OpenGraph Meta -->
+    <meta property="og:title" content="Ahmed ur Rehman — Tech Enthusiast">
+    <meta property="og:description" content="Full-stack web & AI engineer crafting modern products with performance, polish, and personality.">
+    <meta property="og:type" content="website">
+    
+    <!-- PWA Meta -->
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0A66C2">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'deep-blue': '#0A66C2',
+                        'royal-blue': '#1F6FEB',
+                        'cyan-accent': '#06B6D4',
+                        'purple-accent': '#7C3AED',
+                        'lime-accent': '#84CC16',
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'blob-morph': 'blobMorph 8s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out',
+                        'stagger-1': 'fadeInUp 0.6s ease-out 0.1s both',
+                        'stagger-2': 'fadeInUp 0.6s ease-out 0.2s both',
+                        'stagger-3': 'fadeInUp 0.6s ease-out 0.3s both',
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(10, 102, 194, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(10, 102, 194, 0.5); }
+        }
+        
+        @keyframes blobMorph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .gradient-ocean {
+            background: linear-gradient(135deg, #0A66C2 0%, #06B6D4 100%);
+        }
+        
+        .gradient-aurora {
+            background: linear-gradient(135deg, #1F6FEB 0%, #7C3AED 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0A66C2 0%, #06B6D4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .magnetic-button {
+            transition: transform 0.2s ease;
+        }
+        
+        .magnetic-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .blob-bg {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, rgba(10, 102, 194, 0.1), rgba(6, 182, 212, 0.1));
+            animation: blob-morph 8s ease-in-out infinite;
+            filter: blur(30px);
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #0A66C2, #06B6D4);
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .nav-link.active {
+            color: #0A66C2;
+            position: relative;
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #0A66C2, #06B6D4);
+            border-radius: 2px;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #0A66C2, #06B6D4);
+            border-radius: 4px;
+        }
+        
+        .skill-progress {
+            transition: width 1s ease-in-out;
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .project-overlay {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 text-slate-900 antialiased">
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollProgress"></div>
+    
+    <!-- @COMPONENT: NavBar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-gray-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <div class="text-2xl font-bold gradient-text">AR</div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link active text-gray-900 hover:text-deep-blue transition-colors duration-200 px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#about" class="nav-link text-gray-900 hover:text-deep-blue transition-colors duration-200 px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#skills" class="nav-link text-gray-900 hover:text-deep-blue transition-colors duration-200 px-3 py-2 text-sm font-medium">Skills</a>
+                        <a href="#projects" class="nav-link text-gray-900 hover:text-deep-blue transition-colors duration-200 px-3 py-2 text-sm font-medium">Projects</a>
+                        <a href="#contact" class="nav-link text-gray-900 hover:text-deep-blue transition-colors duration-200 px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="https://www.instagram.com/ahmed_nova_extention/" target="_blank" class="text-gray-500 hover:text-deep-blue transition-colors duration-200">
+                        <i data-lucide="instagram" class="h-5 w-5"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ahmed-ur-rehman-02325b361/" target="_blank" class="text-gray-500 hover:text-deep-blue transition-colors duration-200">
+                        <i data-lucide="linkedin" class="h-5 w-5"></i>
+                    </a>
+                    <a href="https://www.fiverr.com/users/ahmedpytech/" target="_blank" class="text-gray-500 hover:text-deep-blue transition-colors duration-200">
+                        <i data-lucide="briefcase" class="h-5 w-5"></i>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61573036478049" target="_blank" class="text-gray-500 hover:text-deep-blue transition-colors duration-200">
+                        <i data-lucide="facebook" class="h-5 w-5"></i>
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-500 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition duration-150 ease-in-out">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 glass-card border-t border-gray-200/50">
+                <a href="#home" class="text-gray-900 hover:text-deep-blue block px-3 py-2 text-base font-medium">Home</a>
+                <a href="#about" class="text-gray-500 hover:text-gray-900 block px-3 py-2 text-base font-medium">About</a>
+                <a href="#skills" class="text-gray-500 hover:text-gray-900 block px-3 py-2 text-base font-medium">Skills</a>
+                <a href="#projects" class="text-gray-500 hover:text-gray-900 block px-3 py-2 text-base font-medium">Projects</a>
+                <a href="#contact" class="text-gray-500 hover:text-gray-900 block px-3 py-2 text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: NavBar -->
+    
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- @COMPONENT: Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-50 to-blue-50/20">
+            <!-- Animated Background Blobs -->
+            <div class="blob-bg top-20 left-20"></div>
+            <div class="blob-bg bottom-40 right-32 animation-delay-4000"></div>
+            <div class="blob-bg top-1/2 left-1/3 animation-delay-8000"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Text Content -->
+                    <div class="text-center lg:text-left space-y-8 animate-fade-in-up">
+                        <div class="space-y-4">
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight animate-stagger-1">
+                                Welcome, my name is 
+                                <span class="gradient-text">Ahmed ur Rehman</span> 
+                                and I am a 
+                                <span class="text-deep-blue">Tech Enthusiast.</span>
+                            </h1>
+                            <p class="text-xl text-gray-600 max-w-2xl animate-stagger-2">
+                                Full-stack web & AI engineer crafting modern products with performance, polish, and personality.
+                            </p>
+                        </div>
+                        
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-stagger-3">
+                            <button class="magnetic-button gradient-ocean text-white px-8 py-4 rounded-2xl font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+                                <i data-lucide="eye" class="h-5 w-5"></i>
+                                View Projects
+                            </button>
+                            <button class="magnetic-button border-2 border-deep-blue text-deep-blue px-8 py-4 rounded-2xl font-semibold hover:bg-deep-blue hover:text-white transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="h-5 w-5"></i>
+                                Hire Me on WhatsApp
+                            </button>
+                        </div>
+                        
+                        <!-- Social Links -->
+                        <div class="flex justify-center lg:justify-start space-x-6 animate-stagger-3">
+                            <a href="https://www.instagram.com/ahmed_nova_extention/" target="_blank" class="text-gray-400 hover:text-purple-accent transition-colors duration-300 transform hover:scale-110">
+                                <i data-lucide="instagram" class="h-6 w-6"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/ahmed-ur-rehman-02325b361/" target="_blank" class="text-gray-400 hover:text-deep-blue transition-colors duration-300 transform hover:scale-110">
+                                <i data-lucide="linkedin" class="h-6 w-6"></i>
+                            </a>
+                            <a href="https://www.fiverr.com/users/ahmedpytech/" target="_blank" class="text-gray-400 hover:text-lime-accent transition-colors duration-300 transform hover:scale-110">
+                                <i data-lucide="briefcase" class="h-6 w-6"></i>
+                            </a>
+                            <a href="https://www.facebook.com/profile.php?id=61573036478049" target="_blank" class="text-gray-400 hover:text-royal-blue transition-colors duration-300 transform hover:scale-110">
+                                <i data-lucide="facebook" class="h-6 w-6"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Image -->
+                    <div class="flex justify-center lg:justify-end">
+                        <div class="relative">
+                            <div class="absolute inset-0 gradient-ocean rounded-2xl blur-2xl opacity-30 animate-pulse-glow"></div>
+                            <!-- Professional photo of Ahmed in traditional light blue attire standing by a tree -->
+                            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAoACgDASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAAMFBgcE/8QALBAAAQMDAwMEAQQDAAAAAAAAAQIDBAAFEQYSIRMxQQciUWEUIjJxgRUjkf/EABgBAAMBAQAAAAAAAAAAAAAAAAMEBQIG/8QAJBEAAgIBAwMFAQAAAAAAAAAAAAECAwQRITESQXETIjJRgfD/2gAMAwEAAhEDEQA/AOqfVHU6dMjSozDiHJC0FDLa9u4qwODgjuAe/wC6dqnrXD0dpm3W9yWW1xJctBhQ/AW4tsjCsEEKG7YFJ84PYisXrdFylvhXRCgppThYdQ4kpcZd7HYtO4KB4KSpOCQFc8JNZOZa7hbLZIet0yJMSVs+fgAAQc4OAf1nuf2cY+dZNMnGRvqspOyPY/x1CdTXWyXh19t9yQ3b48lP8YvJwG3EJKSPpRx3wDgn4NeO6asbhyJBfmqFqeU6y5ESgdQcKCB3CsFIWe4yzxkipNovVssKe9xDhZBKVQmwVtApwhJUgbhkcn8Tng5wDRMvlsnQ3oIRImzWHFpfW0iM4hKVEbN3EK7AE7c9+Mjgq5G/1OfhNteCBqvWYvOqe02WKjrFLLiLhkHCE8htIGCQcEE5HGeFgGvLpT1e1BPebFsnJYaWsJYVJjApJJ4TlJ5yelQsZxg8kDA2Jp9bLpAuFsdvJtVqkOoksMy1xEMJWcgKwQQrhKRnwcjI8Cs5aa3JVdRrKVzFq9OKVOOuSlK6u3PiIbClANJC9o7H7cJ9meOeaKKr2TcmGCbPFLp25qiKXJ88sLAbSO0cJGSPGU+eTnOR25OaMcMeQ2wq5sVf8c4WdX30HKz0ovT6TSkE7iCpKkkkn7BHBwfz3q9dbVLa7fJagxHrVHjvuuRWPJ+4Y7YyOx5J25OD4zTLc8pLS5kFCVEFJcQ4pAzwQOQBng+MjPHkUhV21K23HqLbajGYWFbEuFCiCclQB2jOMFWeM5B4NJzjFsp1zktjX+/9kKXpv/AFGJFTcm3oTLCClKJ6gv4SnPVQkdNGcqGRkHGQsD5qQ9HEHdNcVE6jZhHpEkq2kpJVgjBBHfuQOxPzTIKrHpTLqDaJlpebc2u26LIZ6jQKiS8tSMNZV1FdOPyBkHPAJFbOJ17x8WBIguxk3G8KWpKYrUPajaU7Sf1BYHIyBnk5z2KKKM8v4O/9k=" alt="Ahmed ur Rehman - Professional Profile Photo" class="relative z-10 w-80 h-80 object-cover rounded-2xl shadow-2xl animate-float" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i data-lucide="chevron-down" class="h-8 w-8 text-gray-400"></i>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Hero Section -->
+        
+        <!-- @COMPONENT: About Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">About Me</h2>
+                    <div class="w-24 h-1 gradient-ocean mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <!-- Main Description -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="glass-card rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-4">Professional Journey</h3>
+                            <div class="space-y-4 text-gray-600">
+                                <p>With <strong>2 years of experience in development</strong>, I've established myself as a versatile <strong>Full Stack Web Developer and Full Stack AI Engineer</strong>.</p>
+                                
+                                <p>I specialize in modern technologies including <strong>Python, React, Next.js, HTML, CSS, JavaScript, Node.js, Express.js, MongoDB</strong>, and various database systems.</p>
+                                
+                                <p>As an <strong>AI Agent Development Expert</strong>, I excel in building and deploying advanced AI voice/chat agents with real-time integrations. My expertise extends to <strong>No-Code Platforms</strong> like Vapi, n8n, Relevance AI, and Twilio.</p>
+                                
+                                <p>With <strong>3 years of experience as a Prompt Engineer</strong>, I bring deep knowledge in AI communication and optimization.</p>
+                                
+                                <p class="text-deep-blue font-medium">I am passionate about building advanced applications, solving technical challenges, and creating scalable solutions that make a real impact.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center">
+                            <div class="text-4xl font-bold gradient-text">2+</div>
+                            <div class="text-gray-600 font-medium">Years Experience</div>
+                        </div>
+                        
+                        <div class="glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center">
+                            <div class="text-4xl font-bold gradient-text">50+</div>
+                            <div class="text-gray-600 font-medium">Projects Completed</div>
+                        </div>
+                        
+                        <div class="glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center">
+                            <div class="text-4xl font-bold gradient-text">25+</div>
+                            <div class="text-gray-600 font-medium">Happy Clients</div>
+                        </div>
+                        
+                        <div class="glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center">
+                            <div class="text-4xl font-bold gradient-text">3+</div>
+                            <div class="text-gray-600 font-medium">Years Prompt Engineering</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: About Section -->
+        
+        <!-- @COMPONENT: Skills Section -->
+        <section id="skills" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">Skills & Expertise</h2>
+                    <div class="w-24 h-1 gradient-ocean mx-auto rounded-full mb-8"></div>
+                    
+                    <!-- Filter Pills -->
+                    <div class="flex flex-wrap justify-center gap-3 mb-12">
+                        <button class="skill-filter active px-6 py-2 rounded-full bg-deep-blue text-white font-medium transition-all duration-300" data-filter="all">All</button>
+                        <button class="skill-filter px-6 py-2 rounded-full bg-white text-gray-700 font-medium border border-gray-200 hover:border-deep-blue hover:text-deep-blue transition-all duration-300" data-filter="frontend">Frontend</button>
+                        <button class="skill-filter px-6 py-2 rounded-full bg-white text-gray-700 font-medium border border-gray-200 hover:border-deep-blue hover:text-deep-blue transition-all duration-300" data-filter="backend">Backend</button>
+                        <button class="skill-filter px-6 py-2 rounded-full bg-white text-gray-700 font-medium border border-gray-200 hover:border-deep-blue hover:text-deep-blue transition-all duration-300" data-filter="ai">AI</button>
+                        <button class="skill-filter px-6 py-2 rounded-full bg-white text-gray-700 font-medium border border-gray-200 hover:border-deep-blue hover:text-deep-blue transition-all duration-300" data-filter="nocode">No-Code</button>
+                    </div>
+                </div>
+                
+                <!-- Skills Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Frontend Skills -->
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="frontend">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-ocean rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="code" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">React</h3>
+                                <span class="text-xs bg-lime-accent text-white px-2 py-1 rounded-full">Expert</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Modern component-based UI development</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-deep-blue to-cyan-accent h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="frontend">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-aurora rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="layers" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Next.js</h3>
+                                <span class="text-xs bg-purple-accent text-white px-2 py-1 rounded-full">Advanced</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Full-stack React framework with SSR</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-royal-blue to-purple-accent h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="frontend">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-ocean rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="palette" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">TailwindCSS</h3>
+                                <span class="text-xs bg-cyan-accent text-white px-2 py-1 rounded-full">Expert</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Utility-first CSS framework</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-cyan-accent to-lime-accent h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Backend Skills -->
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="backend">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-aurora rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="server" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Python</h3>
+                                <span class="text-xs bg-lime-accent text-white px-2 py-1 rounded-full">Expert</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Versatile programming language</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-lime-accent to-cyan-accent h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="backend">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-ocean rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="database" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Node.js</h3>
+                                <span class="text-xs bg-purple-accent text-white px-2 py-1 rounded-full">Advanced</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Server-side JavaScript runtime</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-deep-blue to-royal-blue h-2 rounded-full" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="backend">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-aurora rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="hard-drive" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">MongoDB</h3>
+                                <span class="text-xs bg-lime-accent text-white px-2 py-1 rounded-full">Advanced</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">NoSQL database management</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-purple-accent to-lime-accent h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Skills -->
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="ai">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-ocean rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="brain" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">AI Agent Development</h3>
+                                <span class="text-xs bg-cyan-accent text-white px-2 py-1 rounded-full">Expert</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Building advanced AI voice/chat agents</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-cyan-accent to-purple-accent h-2 rounded-full" style="width: 93%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="ai">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-aurora rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="message-square" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Prompt Engineering</h3>
+                                <span class="text-xs bg-lime-accent text-white px-2 py-1 rounded-full">Expert</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">3 years of AI communication optimization</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-royal-blue to-lime-accent h-2 rounded-full" style="width: 97%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- No-Code Skills -->
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="nocode">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-ocean rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="zap" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Vapi</h3>
+                                <span class="text-xs bg-purple-accent text-white px-2 py-1 rounded-full">Advanced</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Voice AI platform integration</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-deep-blue to-purple-accent h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="nocode">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-aurora rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="workflow" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">n8n</h3>
+                                <span class="text-xs bg-cyan-accent text-white px-2 py-1 rounded-full">Advanced</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Workflow automation platform</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-cyan-accent to-lime-accent h-2 rounded-full" style="width: 87%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-category="nocode">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-ocean rounded-xl flex items-center justify-center text-white mr-4">
+                                <i data-lucide="phone" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Twilio</h3>
+                                <span class="text-xs bg-lime-accent text-white px-2 py-1 rounded-full">Advanced</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Communication APIs integration</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="skill-progress bg-gradient-to-r from-lime-accent to-purple-accent h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Skills Section -->
+        
+        <!-- @COMPONENT: Projects Section -->
+        <section id="projects" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">Featured Projects</h2>
+                    <div class="w-24 h-1 gradient-ocean mx-auto rounded-full mb-4"></div>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Explore my latest work showcasing AI-powered applications, modern web development, and innovative solutions.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Cards -->
+                    <div class="project-card glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:rotate-1 group">
+                        <!-- Gradient background pattern representing AI/tech interface design -->
+                        <div class="h-48 bg-gradient-to-br from-deep-blue to-cyan-accent relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+                            <div class="absolute top-4 left-4 right-4">
+                                <div class="flex items-center justify-between text-white">
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <i data-lucide="phone-call" class="h-8 w-8"></i>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Callmint</h3>
+                                <div class="flex gap-1">
+                                    <span class="text-xs bg-blue-100 text-deep-blue px-2 py-1 rounded-full">AI</span>
+                                    <span class="text-xs bg-cyan-100 text-cyan-accent px-2 py-1 rounded-full">Voice</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">AI-first calling platform with advanced voice recognition and automated conversation capabilities.</p>
+                            <div class="project-overlay">
+                                <a href="https://callmint.vercel.app" target="_blank" class="magnetic-button gradient-ocean text-white px-6 py-2 rounded-xl font-medium flex items-center justify-center gap-2 w-full">
+                                    <i data-lucide="external-link" class="h-4 w-4"></i>
+                                    View Live
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:-rotate-1 group">
+                        <!-- Futuristic AI assistant interface design pattern -->
+                        <div class="h-48 bg-gradient-to-br from-purple-accent to-royal-blue relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+                            <div class="absolute top-4 left-4 right-4">
+                                <div class="flex items-center justify-between text-white">
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <i data-lucide="mic" class="h-8 w-8"></i>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Jarvis Ahmed</h3>
+                                <div class="flex gap-1">
+                                    <span class="text-xs bg-purple-100 text-purple-accent px-2 py-1 rounded-full">Voice</span>
+                                    <span class="text-xs bg-blue-100 text-deep-blue px-2 py-1 rounded-full">AI</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Advanced voice assistant demonstration with natural language processing and intelligent responses.</p>
+                            <div class="project-overlay">
+                                <a href="https://jarvis-ahmed.netlify.app" target="_blank" class="magnetic-button gradient-aurora text-white px-6 py-2 rounded-xl font-medium flex items-center justify-center gap-2 w-full">
+                                    <i data-lucide="external-link" class="h-4 w-4"></i>
+                                    View Live
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:rotate-1 group">
+                        <!-- Modern automation dashboard design pattern -->
+                        <div class="h-48 bg-gradient-to-br from-lime-accent to-cyan-accent relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+                            <div class="absolute top-4 left-4 right-4">
+                                <div class="flex items-center justify-between text-white">
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <i data-lucide="zap" class="h-8 w-8"></i>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">IntelliPro</h3>
+                                <div class="flex gap-1">
+                                    <span class="text-xs bg-green-100 text-lime-accent px-2 py-1 rounded-full">Automation</span>
+                                    <span class="text-xs bg-cyan-100 text-cyan-accent px-2 py-1 rounded-full">Tools</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Smart automation toolkit for streamlining business processes and workflow optimization.</p>
+                            <div class="project-overlay">
+                                <a href="https://intellipro-ahmed.netlify.app" target="_blank" class="magnetic-button bg-gradient-to-r from-lime-accent to-cyan-accent text-white px-6 py-2 rounded-xl font-medium flex items-center justify-center gap-2 w-full">
+                                    <i data-lucide="external-link" class="h-4 w-4"></i>
+                                    View Live
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:-rotate-1 group">
+                        <!-- Conversational AI chat interface design pattern -->
+                        <div class="h-48 bg-gradient-to-br from-royal-blue to-purple-accent relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+                            <div class="absolute top-4 left-4 right-4">
+                                <div class="flex items-center justify-between text-white">
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <i data-lucide="message-circle" class="h-8 w-8"></i>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Cognivox AI (Vercel)</h3>
+                                <div class="flex gap-1">
+                                    <span class="text-xs bg-blue-100 text-deep-blue px-2 py-1 rounded-full">AI</span>
+                                    <span class="text-xs bg-purple-100 text-purple-accent px-2 py-1 rounded-full">Chat</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Conversational AI web application with advanced natural language understanding capabilities.</p>
+                            <div class="project-overlay">
+                                <a href="https://cognivoxai.vercel.app" target="_blank" class="magnetic-button gradient-aurora text-white px-6 py-2 rounded-xl font-medium flex items-center justify-center gap-2 w-full">
+                                    <i data-lucide="external-link" class="h-4 w-4"></i>
+                                    View Live
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:rotate-1 group">
+                        <!-- Alternative deployment AI platform design -->
+                        <div class="h-48 bg-gradient-to-br from-cyan-accent to-deep-blue relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+                            <div class="absolute top-4 left-4 right-4">
+                                <div class="flex items-center justify-between text-white">
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                    <div class="w-3 h-3 bg-white rounded-full opacity-70"></div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <i data-lucide="brain" class="h-8 w-8"></i>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Cognivox AI (Netlify)</h3>
+                                <div class="flex gap-1">
+                                    <span class="text-xs bg-cyan-100 text-cyan-accent px-2 py-1 rounded-full">Deploy</span>
+                                    <span class="text-xs bg-blue-100 text-deep-blue px-2 py-1 rounded-full">AI</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Alternative deployment of the conversational AI platform optimized for different hosting environments.</p>
+                            <div class="project-overlay">
+                                <a href="https://cognivoxai.netlify.app" target="_blank" class="magnetic-button gradient-ocean text-white px-6 py-2 rounded-xl font-medium flex items-center justify-center gap-2 w-full">
+                                    <i data-lucide="external-link" class="h-4 w-4"></i>
+                                    View Live
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- View More Projects CTA -->
+                <div class="text-center mt-12">
+                    <button class="magnetic-button gradient-ocean text-white px-8 py-4 rounded-2xl font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2 mx-auto">
+                        <i data-lucide="github" class="h-5 w-5"></i>
+                        View More on GitHub
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Projects Section -->
+        
+        <!-- @COMPONENT: Contact Section -->
+        <section id="contact" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50/20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">Let's Work Together</h2>
+                    <div class="w-24 h-1 gradient-ocean mx-auto rounded-full mb-4"></div>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Available for freelance projects and long-term collaborations. Let's build something amazing together!</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <!-- WhatsApp Contact -->
+                    <div class="glass-card rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 text-center">
+                        <div class="w-16 h-16 gradient-ocean rounded-2xl flex items-center justify-center text-white mx-auto mb-6">
+                            <i data-lucide="message-circle" class="h-8 w-8"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">WhatsApp</h3>
+                        <p class="text-2xl font-bold text-deep-blue mb-4">03353083656</p>
+                        <p class="text-gray-600 mb-6">Quick response guaranteed. Perfect for project discussions and urgent queries.</p>
+                        <a href="https://wa.me/923353083656" target="_blank" class="magnetic-button gradient-ocean text-white px-6 py-3 rounded-xl font-medium flex items-center justify-center gap-2 w-full hover:shadow-lg transition-all duration-300">
+                            <i data-lucide="phone" class="h-5 w-5"></i>
+                            Message on WhatsApp
+                        </a>
+                    </div>
+                    
+                    <!-- Email Contact -->
+                    <div class="glass-card rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 text-center">
+                        <div class="w-16 h-16 gradient-aurora rounded-2xl flex items-center justify-center text-white mx-auto mb-6">
+                            <i data-lucide="mail" class="h-8 w-8"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Email</h3>
+                        <p class="text-lg font-semibold text-royal-blue mb-4">ahmednoob78@gmail.com</p>
+                        <p class="text-gray-600 mb-6">For detailed project proposals and professional communication.</p>
+                        <button onclick="copyEmail()" class="magnetic-button gradient-aurora text-white px-6 py-3 rounded-xl font-medium flex items-center justify-center gap-2 w-full hover:shadow-lg transition-all duration-300">
+                            <i data-lucide="copy" class="h-5 w-5"></i>
+                            <span id="email-button-text">Copy Email Address</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- QR Code Section -->
+                <div class="text-center">
+                    <div class="glass-card rounded-2xl p-8 shadow-lg inline-block">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Scan to Connect on WhatsApp</h3>
+                        <!-- QR Code placeholder - would be generated dynamically -->
+                        <div class="w-32 h-32 bg-gray-100 rounded-xl mx-auto flex items-center justify-center mb-4">
+                            <i data-lucide="qr-code" class="h-16 w-16 text-gray-400"></i>
+                        </div>
+                        <p class="text-sm text-gray-600">Scan with your phone camera</p>
+                    </div>
+                </div>
+                
+                <!-- Availability Notice -->
+                <div class="text-center mt-8">
+                    <div class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-4 py-2 rounded-full">
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-sm font-medium">Available for new projects</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Contact Section -->
+    </main>
+    
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-white border-t border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Brand -->
+                <div class="text-center md:text-left">
+                    <div class="text-3xl font-bold gradient-text mb-4">AR</div>
+                    <p class="text-gray-600">Full-stack web & AI engineer crafting modern products with performance, polish, and personality.</p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="#home" class="block text-gray-600 hover:text-deep-blue transition-colors duration-200">Home</a>
+                        <a href="#about" class="block text-gray-600 hover:text-deep-blue transition-colors duration-200">About</a>
+                        <a href="#skills" class="block text-gray-600 hover:text-deep-blue transition-colors duration-200">Skills</a>
+                        <a href="#projects" class="block text-gray-600 hover:text-deep-blue transition-colors duration-200">Projects</a>
+                        <a href="#contact" class="block text-gray-600 hover:text-deep-blue transition-colors duration-200">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="text-center md:text-right">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Follow Me</h4>
+                    <div class="flex justify-center md:justify-end space-x-4">
+                        <a href="https://www.instagram.com/ahmed_nova_extention/" target="_blank" class="text-gray-400 hover:text-purple-accent transition-colors duration-300 transform hover:scale-110">
+                            <i data-lucide="instagram" class="h-6 w-6"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ahmed-ur-rehman-02325b361/" target="_blank" class="text-gray-400 hover:text-deep-blue transition-colors duration-300 transform hover:scale-110">
+                            <i data-lucide="linkedin" class="h-6 w-6"></i>
+                        </a>
+                        <a href="https://www.fiverr.com/users/ahmedpytech/" target="_blank" class="text-gray-400 hover:text-lime-accent transition-colors duration-300 transform hover:scale-110">
+                            <i data-lucide="briefcase" class="h-6 w-6"></i>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61573036478049" target="_blank" class="text-gray-400 hover:text-royal-blue transition-colors duration-300 transform hover:scale-110">
+                            <i data-lucide="facebook" class="h-6 w-6"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gray-200 pt-8 text-center">
+                <p class="text-gray-600">&copy; <span id="current-year">2024</span> Ahmed ur Rehman. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+    
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Set current year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollProgress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scrollProgress').style.transform = `scaleX(${scrollProgress / 100})`;
+        });
+        
+        // Active navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 200 && window.scrollY < sectionTop + sectionHeight - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Skills filter functionality
+        document.querySelectorAll('.skill-filter').forEach(filter => {
+            filter.addEventListener('click', function() {
+                // Remove active class from all filters
+                document.querySelectorAll('.skill-filter').forEach(f => {
+                    f.classList.remove('active', 'bg-deep-blue', 'text-white');
+                    f.classList.add('bg-white', 'text-gray-700');
+                });
+                
+                // Add active class to clicked filter
+                this.classList.add('active', 'bg-deep-blue', 'text-white');
+                this.classList.remove('bg-white', 'text-gray-700');
+                
+                // Filter skills
+                const filterValue = this.getAttribute('data-filter');
+                const skillCards = document.querySelectorAll('.skill-card');
+                
+                skillCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                        card.style.opacity = '1';
+                    } else {
+                        card.style.opacity = '0.3';
+                    }
+                });
+            });
+        });
+        
+        // Copy email functionality
+        function copyEmail() {
+            const email = 'ahmednoob78@gmail.com';
+            navigator.clipboard.writeText(email).then(() => {
+                const button = document.getElementById('email-button-text');
+                button.textContent = 'Email Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy Email Address';
+                }, 2000);
+            });
+        }
+        
+        // Magnetic button effects
+        document.querySelectorAll('.magnetic-button').forEach(button => {
+            button.addEventListener('mousemove', (e) => {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                button.style.transform = `translateX(${x * 0.1}px) translateY(${y * 0.1}px)`;
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translateX(0) translateY(0)';
+            });
+        });
+        
+        // Scroll animations (intersection observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for scroll animations
+        document.querySelectorAll('.glass-card, .project-card, .skill-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // PWA Install prompt (placeholder)
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            // Show install button in navbar if needed
+        });
+        
+        // TODO: Implement business logic, API calls, or state management for:
+        // - Form submissions and validation
+        // - Dynamic project data loading
+        // - Skills progress animation on scroll
+        // - PWA install prompt handling
+        // - Analytics tracking
+        // - Contact form integration
+        // - Real-time chat widget
+        // - Content management system integration
+    </script>
+</body>
+</html>
