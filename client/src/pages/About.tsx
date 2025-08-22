@@ -3,7 +3,7 @@ import { Users, Award, Clock, Target } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 
 const stats = [
-  { icon: Clock, label: 'Years Experience', value: '2+', color: 'text-blue-500' },
+  { icon: Clock, label: 'Years Experience', value: '4+', color: 'text-blue-500' },
   { icon: Target, label: 'Projects Completed', value: '50+', color: 'text-green-500' },
   { icon: Users, label: 'Happy Clients', value: '25+', color: 'text-purple-500' },
   { icon: Award, label: 'Years Prompt Engineering', value: '3+', color: 'text-orange-500' },
@@ -62,7 +62,7 @@ export default function About() {
                 </h3>
                 <div className="space-y-4 text-slate-text/80">
                   <p>
-                    With <strong>2 years of experience in development</strong>, I have established myself as a versatile{' '}
+                    With <strong>4 years of experience in development</strong>, I have established myself as a versatile{' '}
                     <strong>Full Stack Web Developer and Full Stack AI Engineer</strong>.
                   </p>
 
