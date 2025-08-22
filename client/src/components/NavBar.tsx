@@ -48,13 +48,13 @@ export default function NavBar() {
           <div className="hidden md:flex space-x-8">
             {navigation.map((item) => (
               <Link key={item.name} href={item.href}>
-                <a className={`navbar-underline px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+                <span className={`navbar-underline px-3 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
                   location === item.href 
                     ? 'text-primary active' 
                     : 'text-slate-text hover:text-primary'
                 }`}>
                   {item.name}
-                </a>
+                </span>
               </Link>
             ))}
           </div>
@@ -89,13 +89,13 @@ export default function NavBar() {
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 glass-card border-t border-slate-border/50">
             {navigation.map((item) => (
               <Link key={item.name} href={item.href}>
-                <a className={`block px-3 py-2 text-base font-medium rounded-xl transition-all ${
+                <span className={`block px-3 py-2 text-base font-medium rounded-xl transition-all cursor-pointer ${
                   location === item.href
                     ? 'text-primary bg-primary/10'
                     : 'text-slate-text hover:text-primary hover:bg-slate-50'
                 }`}>
                   {item.name}
-                </a>
+                </span>
               </Link>
             ))}
             

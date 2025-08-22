@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Mail, Copy, QrCode, CheckCircle } from 'lucide-react';
+import { MessageCircle, Mail, Copy, CheckCircle } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import CTAButton from '../components/CTAButton';
 
@@ -111,32 +111,12 @@ export default function Contact() {
             </motion.div>
           </div>
 
-          {/* QR Code Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1 }}
-            className="text-center mb-8"
-          >
-            <div className="glass-card rounded-2xl p-8 shadow-lg inline-block">
-              <h3 className="text-lg font-semibold text-slate-text mb-4">
-                Scan to Connect on WhatsApp
-              </h3>
-              {/* QR Code placeholder */}
-              <div className="w-32 h-32 bg-muted rounded-xl mx-auto flex items-center justify-center mb-4">
-                <QrCode className="w-16 h-16 text-muted-foreground" />
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Scan with your phone camera
-              </p>
-            </div>
-          </motion.div>
 
           {/* Availability Notice */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2 }}
+            transition={{ delay: 1 }}
             className="text-center"
           >
             <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-2 rounded-full">

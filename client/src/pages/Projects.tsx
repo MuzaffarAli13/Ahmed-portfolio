@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion';
-import { Github } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import ProjectCard from '../components/ProjectCard';
-import CTAButton from '../components/CTAButton';
 import { projects } from '../data/projects';
 
 const containerVariants = {
@@ -65,24 +63,6 @@ export default function Projects() {
             ))}
           </motion.div>
 
-          {/* View More Projects CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1 }}
-            className="text-center mt-12"
-          >
-            <CTAButton
-              href="https://github.com/ahmedpytech"
-              external
-              variant="primary"
-              size="lg"
-              data-testid="github-button"
-            >
-              <Github className="w-5 h-5 mr-2" />
-              View More on GitHub
-            </CTAButton>
-          </motion.div>
         </div>
       </section>
     </PageTransition>
