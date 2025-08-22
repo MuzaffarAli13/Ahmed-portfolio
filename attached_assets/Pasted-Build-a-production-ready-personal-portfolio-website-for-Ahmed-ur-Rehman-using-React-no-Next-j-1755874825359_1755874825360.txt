@@ -1,0 +1,229 @@
+Build a production-ready personal portfolio website for **Ahmed ur Rehman** using **React (no Next.js)** with **Vite**, **TypeScript**, **TailwindCSS**, **Framer Motion**, and **React Router**. Make it a **PWA** (installable) and deploy-ready for Vercel/Netlify. Focus on **premium UI/UX**, sleek modern aesthetics, and **smooth, advanced animations (CSS + JS)**.
+
+========================
+HIGH-LEVEL GOALS
+========================
+- Stack: React + Vite + TypeScript + TailwindCSS + React Router + Framer Motion + Lenis (smooth scrolling) + `vite-plugin-pwa`.
+- Theme: **colorful accents but primarily white & blue**, clean and professional, lots of white space.
+- Animations: Page transitions, parallax hero, staggered reveals, hover micro-interactions, magnetic buttons, smooth scroll, subtle glassmorphism, and 3D-ish depth via shadows.
+- Performance: Lighthouse 90+ (mobile & desktop). Code-split routes, lazy-load images, prefetch critical assets.
+- Accessibility: Proper landmarks, alt text, keyboard nav, focus states.
+
+========================
+BRANDING & THEME
+========================
+- Primary: White (#FFFFFF), Deep Blue (#0A66C2), Royal Blue (#1F6FEB)
+- Accents: Cyan (#06B6D4), Purple (#7C3AED), Lime (#84CC16) used sparingly for highlights.
+- Neutrals: Slate (#0F172A text), Light Slate (#E2E8F0 borders/dividers)
+- Gradients: 
+  - “Ocean”: linear-gradient(135deg, #0A66C2 0%, #06B6D4 100%)
+  - “Aurora”: linear-gradient(135deg, #1F6FEB 0%, #7C3AED 100%)
+- Visual style: Minimal, crisp cards with 2xl rounded corners, soft drop shadows, tasteful glass panels, and thin dividers.
+- Typography: 
+  - Headings: Inter or Poppins, semibold/bold.
+  - Body: Inter, medium line-height, high contrast.
+- Icon set: lucide-react or Heroicons.
+
+========================
+GLOBAL UX ELEMENTS
+========================
+- Sticky top navbar with active route highlighting and animated underline on hover/active.
+- Page transition: Framer Motion route transitions (fade+slide; springy).
+- Smooth scrolling with **Lenis**.
+- Reusable components:
+  - <NavBar/>, <Footer/>, <Container/>, <Section/>, <SocialLinks/>, <SkillCard/>, <ProjectCard/>, <CTAButton/>, <PageTransition/>.
+- CTA buttons: “Hire Me” (opens WhatsApp) and “View Projects”.
+- Social links (open in new tab): Instagram, LinkedIn, Fiverr, Facebook.
+- Favicon + app icons from the avatar (if provided) or a generated logo mark “AR”.
+
+========================
+ROUTING (React Router)
+========================
+Routes: `/` (Home), `/about`, `/skills`, `/projects`, `/contact`.
+- Each route uses a <PageTransition/> wrapper (Framer Motion variants: initial={opacity:0,y:16}, animate={opacity:1,y:0}, exit={opacity:0,y:-16}, transition={{type:"spring", stiffness:120, damping:18}}).
+
+========================
+PWA REQUIREMENTS
+========================
+- Use `vite-plugin-pwa` with:
+  - manifest.json: 
+    {
+      "name": "Ahmed ur Rehman — Portfolio",
+      "short_name": "Ahmed Portfolio",
+      "theme_color": "#0A66C2",
+      "background_color": "#ffffff",
+      "display": "standalone",
+      "scope": "/",
+      "start_url": "/",
+      "icons": [
+        {"src": "/icons/icon-192.png","sizes": "192x192","type": "image/png"},
+        {"src": "/icons/icon-512.png","sizes": "512x512","type": "image/png"},
+        {"src": "/icons/maskable-512.png","sizes": "512x512","type": "image/png","purpose": "maskable"}
+      ]
+    }
+  - registerType: "autoUpdate"
+  - Workbox: cache HTML, CSS, JS, fonts, images with sensible strategies (NetworkFirst for pages, StaleWhileRevalidate for static assets).
+- Add “Install App” prompt button in the navbar overflow menu for supported browsers.
+
+========================
+NAVBAR
+========================
+- Left: minimal logo “AR”.
+- Center/Right: links [Home, About, Skills, Projects, Contact] with animated underline on hover/active.
+- Right: social icons (Instagram, LinkedIn, Fiverr, Facebook).
+- Mobile: slide-in drawer (Framer Motion) with the same links; lock body scroll when open.
+
+========================
+FOOTER
+========================
+- Copyright: “© {currentYear} Ahmed ur Rehman. All rights reserved.”
+- Quick links: Home, About, Skills, Projects, Contact.
+- Social icons repeated.
+- Subtle divider, small print, light theme.
+
+========================
+PAGE: HOME (/)
+========================
+Hero (split layout):
+- Left (text):
+  - Big headline: **“Welcome, my name is Ahmed ur Rehman and I am a Tech Enthusiast.”**
+  - Subtext: “Full-stack web & AI engineer crafting modern products with performance, polish, and personality.”
+  - CTAs: 
+    - Primary (gradient “Ocean”): “View Projects” → `/projects`
+    - Secondary (outline): “Hire Me on WhatsApp” → `https://wa.me/923353083656`
+- Right (image):
+  - Professional picture in a rounded-xl frame with a subtle float/parallax, soft glow ring, and tilt-on-hover.
+- Background: faint animated gradient blobs (CSS keyframes) + tiny particle dots (pure CSS or lightweight canvas).
+- Social icons row beneath CTAs with tooltips.
+- Motion: staggered entrance for headline, subtext, CTAs, and image.
+
+========================
+PAGE: ABOUT (/about)
+========================
+Content blocks with elegant dividers and subtle cards:
+- Professional description:
+  - “2 years of experience in development.”
+  - “Full Stack Web Developer and Full Stack AI Engineer.”
+  - “Skilled in No-Code Platforms like Vapi, n8n, Relevance AI, and Twilio.”
+  - “Skilled in Python, React, Next.js, HTML, CSS, JavaScript, Node.js, Express.js, MongoDB, and databases.”
+  - “AI Agent Development Expert (building and deploying advanced AI voice/chat agents with real-time integrations).”
+  - “3 years of experience as a Prompt Engineer.”
+  - Extra: “I am passionate about building advanced applications, solving technical challenges, and creating scalable solutions.”
+- A “stats” strip with animated counters (e.g., Years Experience, Projects, Clients).
+- Timeline or milestone section for career highlights.
+- Subtle scroll-linked animations for each section.
+
+========================
+PAGE: SKILLS (/skills)
+========================
+Responsive grid/cards with hover lift + glow:
+- Include: React, Next.js, Python, JavaScript, TailwindCSS, Node.js, Express.js, MongoDB, HTML, CSS, Vapi, n8n, Relevance AI, Twilio, **AI Agent Development**.
+- Each card: icon, name, short one-liner, progress/experience bar (animated on view), and a tiny badge (e.g., “Expert”, “Advanced”, “Proficient”).
+- Filter pills (All / Frontend / Backend / AI / No-Code), animated active pill.
+
+========================
+PAGE: PROJECTS (/projects)
+========================
+Interactive cards with layered hover:
+- Grid (auto-fit) with image/logo, title, short description, and external link button.
+- Projects to include (open in new tab):
+  - https://callmint.vercel.app
+  - https://jarvis-ahmed.netlify.app
+  - https://intellipro-ahmed.netlify.app
+  - https://cognivoxai.vercel.app
+  - https://cognivoxai.netlify.app
+- Hover effects: slight 3D tilt, gradient border shimmer, reveal actions (View Live).
+- Optional tags (e.g., React, AI, Voice, Automation).
+- On scroll: staggered fade-up with Framer Motion.
+
+========================
+PAGE: CONTACT (/contact)
+========================
+Clean, trustworthy layout with large touch targets:
+- Phone/WhatsApp (prominent): **03353083656**
+  - “Hire Me” button → `https://wa.me/923353083656` (open in new tab).
+- Email (click to copy): **ahmednoob78@gmail.com**
+- Optional small note: “Available for freelance and long-term projects.”
+- Add QR code to WhatsApp link (auto-generated at build or via lightweight library).
+- No form; just clear, direct contact methods.
+
+========================
+ANIMATIONS & INTERACTIONS (DETAIL)
+========================
+- Use **Framer Motion** variants:
+  - container: hidden {opacity:0}, show {opacity:1, transition:{staggerChildren:0.06}}
+  - item: hidden {opacity:0, y:16}, show {opacity:1, y:0}
+- Page transition overlay: subtle gradient wipe between routes (optional).
+- CSS keyframes:
+  - `float` for hero image (translateY up/down 6–10px).
+  - `pulseGlow` for CTA subtle ring.
+  - `blobMorph` for gradient background shapes.
+- Magnetic buttons: track cursor within button bounds (JS) for tiny translation toward cursor.
+- Parallax: slight transform based on scroll for hero media.
+- Reduced motion: respect `prefers-reduced-motion` to disable non-essential effects.
+
+========================
+STATE & DATA
+========================
+- Store projects in `/data/projects.ts`:
+  export const projects = [
+    { title: "Callmint", url: "https://callmint.vercel.app", desc: "AI-first calling platform." },
+    { title: "Jarvis Ahmed", url: "https://jarvis-ahmed.netlify.app", desc: "Voice assistant demo." },
+    { title: "IntelliPro", url: "https://intellipro-ahmed.netlify.app", desc: "Smart automation toolkit." },
+    { title: "Cognivox AI (Vercel)", url: "https://cognivoxai.vercel.app", desc: "Conversational AI web app." },
+    { title: "Cognivox AI (Netlify)", url: "https://cognivoxai.netlify.app", desc: "Alternate deploy." }
+  ];
+- Skills in `/data/skills.ts` with category and level.
+
+========================
+FILE STRUCTURE (GUIDE)
+========================
+/src
+  /components (NavBar, Footer, Section, Container, SocialLinks, CTAButton, SkillCard, ProjectCard, PageTransition)
+  /pages (Home.tsx, About.tsx, Skills.tsx, Projects.tsx, Contact.tsx)
+  /routes (AppRoutes.tsx with React Router)
+  /data (projects.ts, skills.ts)
+  /hooks (useMagnetic.ts, useParallax.ts)
+  /styles (globals.css, animations.css)
+  main.tsx, App.tsx
+/public
+  /icons (PWA icons)
+  manifest.webmanifest
+
+========================
+TAILWIND & STYLES
+========================
+- Tailwind config: enable container, custom colors for brand blues, shadows, radii (2xl), and animations (keyframes for float/blob/pulse).
+- Utilities: 
+  - Cards: `rounded-2xl shadow-lg hover:shadow-xl transition`
+  - Glass: `bg-white/60 backdrop-blur supports-[backdrop-filter]:bg-white/50 border border-white/30`
+  - Gradient text: `bg-clip-text text-transparent bg-gradient-to-r from-[#0A66C2] to-[#06B6D4]`
+
+========================
+SEO & META
+========================
+- Title: “Ahmed ur Rehman — Tech Enthusiast | Full-Stack & AI”
+- Description: “Full-stack web & AI engineer building fast, modern, and scalable products. React, Python, Node, AI agents, no-code workflows.”
+- OpenGraph/Twitter meta with hero image.
+
+========================
+DELIVERABLES
+========================
+- Fully functional React app (no Next.js) with the 5 routes.
+- PWA working (install prompt available).
+- All animations implemented as described and disabled when `prefers-reduced-motion`.
+- Deployed build instructions (Vercel/Netlify) and README.
+- Lighthouse report ≥ 90 on performance/accessibility/best-practices/SEO.
+
+========================
+PERSONAL DETAILS & LINKS
+========================
+Name: **Ahmed ur Rehman**
+Tagline: **Tech Enthusiast**
+Email: **ahmednoob78@gmail.com**
+Phone/WhatsApp: **03353083656** (WhatsApp deep link: https://wa.me/923353083656)
+Socials: 
+- Instagram: https://www.instagram.com/ahmed_nova_extention/
+- LinkedIn: https://www.linkedin.com/in/ahmed-ur-rehman-02325b361/
+- Fiverr: https://www.fiverr.com/users/ahmedpytech/
+- Facebook: https://www.facebook.com/profile.php?id=61573036478049
